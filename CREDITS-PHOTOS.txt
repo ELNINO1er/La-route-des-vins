@@ -1,0 +1,41 @@
+Crédits photos du site La Route des Vins (maquette RORO DEV)
+
+img/maison/ : photos publiées sur la fiche Tripadvisor de La Route des Vins
+(photos du restaurant et de clients ; la façade est signée INONTSINA Photographer).
+À remplacer par les photos officielles du restaurant avant toute mise en ligne publique.
+
+img/libres/ : Wikimedia Commons (licences libres, attribution requise)
+- raclette.jpg            Raclette_20190720_1256.jpg                    CC BY-SA 4.0
+- raclette2.jpg           Raclette-Käse_wird_direkt_abgeschabt.jpg     CC BY 2.0
+- tartiflette.jpg         Une_tartiflette_sortie_du_four.jpg           CC0
+- fondue.jpg              Fondue_Savoyarde.JPG                          CC BY 3.0
+- charcuterie.jpg         Charcuterie_board-01.jpg                      CC BY 4.0
+- charcuterie2.jpg        Charcuterie_board-03.jpg                      CC BY 4.0
+- cave.jpg                Massandra_Winery_Cellars,_Old_Wines.jpg       CC BY 4.0
+- vin-rouge.jpg           Verre_de_vin_rouge.jpg                        CC BY-SA 3.0
+- degustation.jpg         Dégustation_de_vin_rouge.jpg                  CC BY-SA 2.0
+- jambon.jpg              Jamón_ibérico_(La_Boqueria).jpg               CC BY-SA 4.0
+- jambon2.jpg             Jamón_ibérico_tapa.jpg                        CC BY-SA 4.0
+- montdor.jpg             Mont_d'Or_chaud_1.jpg                         CC BY-SA 4.0
+- morteau.jpg             Saucisse_de_Morteau_0004.jpg                  CC BY-SA 3.0
+Source : https://commons.wikimedia.org/wiki/File:<nom du fichier>
+
+img/logo.jpg : logo découpé dans le menu imprimé du restaurant.
+
+img/vins/ : vraies photos de bouteilles, Wikimedia Commons (détourées pour le site)
+- angelus.jpg             Angélus_2015.jpg                                                CC BY-SA
+- alsace-pinot-gris.jpg   2009_Au_Moulin_Dopff_Pinot_Gris_Vieilles_Vignes_(6952636637).jpg  CC BY-SA
+- julienas.jpg            Bouteille_de_Juliénas.jpg                                       CC BY-SA
+- primeur-blanc.jpg       Primeur_blanc.jpg                                               CC BY-SA
+- crianza.jpg             Cepa_Gavilán_Crianza.jpg                                        CC BY-SA
+- rose.jpg                JC_Shiraz_Rose.png                                              CC BY-SA
+- lalande-pomerol.jpg     Bouteille_Annereaux.png                                         CC0
+- petrus.png              Petrus981150.png                                                CC BY-SA
+- pinotage.png            L'Avenir_Wine_Estate_Single_Block_Pinotage.png                  CC BY-SA
+- purcari.png             Negru_de_Purcari.png                                            CC BY-SA
+- chablis.png             Chablis-blanc.png                                               CC BY-SA
+- chablis-1er-cru.png     Chablis-premier-cru.png                                         CC BY-SA
+- champagne-devaux.png    Blanc_de_Noirs_--_Champagne_Devaux.png                          CC BY-SA
+- champagne-binet.png     Cuvée_BINET_Médaillon_Rouge_Vintage.png                         GPL
+- saint-julien.png        Bouteilles_Château_Branaire-Ducru_et_Duluc_de_Branaire-Ducru.png CC BY-SA
+Ces bouteilles servent d'exemples : à remplacer par les photos de la vraie cave avant la mise en ligne.

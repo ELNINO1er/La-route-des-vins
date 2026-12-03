@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Route des Vins · Cave, bar à vins et fromagerie · Abidjan</title>
+<meta name="description" content="Cave et bar à vins à Zone 4, Marcory. Plus de 450 vins, fromages affinés, charcuterie. Commandez vos bouteilles, réservez votre table.">
+<meta name="theme-color" content="#5a1622">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vin:#5a1622;--vin2:#7a1f30;--vin3:#a33a4c;--or:#c9a24a;--or2:#e3c47a;
+  --creme:#f7f1e8;--beige:#efe4d4;--beige2:#e6d7c2;--noir:#141010;--anthra:#2a2323;
+  --txt:#231b19;--gris:#7c6e66;--blanc:#fff;
+  --r:24px;--ombre:0 20px 50px -18px rgba(70,25,25,.28);
+  --pad:clamp(18px,5vw,64px);
+  --serif:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;color:var(--txt);background:var(--creme);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(70px,9vw,120px) 0;position:relative;overflow-x:clip}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
+.h2{font-family:var(--serif);font-size:clamp(34px,5vw,64px);line-height:1.04;font-weight:700;color:var(--vin);letter-spacing:-.01em}
+.h2 em{font-style:italic;font-weight:500;color:var(--or)}
+.lead{font-size:clamp(15px,1.5vw,17px);color:var(--gris);max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:14.5px;transition:.35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.btn-noir{background:var(--noir);color:#fff}.btn-noir:hover{background:var(--vin);transform:translateY(-2px)}
+.btn-vin{background:var(--vin);color:#fff}.btn-vin:hover{background:var(--vin2);transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(90,22,34,.6)}
+.btn-or{background:var(--or);color:var(--noir)}.btn-or:hover{background:var(--or2);transform:translateY(-2px)}
+.btn-ligne{border:1.5px solid currentColor}.btn-ligne:hover{background:var(--vin);border-color:var(--vin);color:#fff}
+.multiply{mix-blend-mode:multiply}
+
+#loader{position:fixed;inset:0;background:var(--vin);z-index:200;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader.fin{opacity:0;visibility:hidden}
+#loader div{color:#fff;font-family:'Great Vibes',cursive;font-size:clamp(46px,9vw,84px);animation:respire 1.6s ease-in-out infinite}
+@keyframes respire{50%{opacity:.55;transform:scale(.97)}}
+
+.topbar{background:var(--noir);color:#d9cbb4;font-size:12.5px;padding:9px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px}
+.topbar b{color:var(--or2);font-weight:600}
+.topbar .defile{overflow:hidden;white-space:nowrap;flex:1}
+.topbar .defile span{display:inline-block;animation:defile 26s linear infinite;padding-left:100%}
+@keyframes defile{to{transform:translateX(-100%)}}
+.topbar .droite{display:flex;gap:18px;flex:none}
+
+header.nav{position:sticky;top:0;z-index:60;background:rgba(247,241,232,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:.35s;border-bottom:1px solid transparent}
+header.nav.ombre{box-shadow:0 6px 30px -12px rgba(0,0,0,.18);border-color:rgba(0,0,0,.04)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:78px}
+.marque{display:flex;align-items:center;gap:11px;color:var(--vin);flex:none}
+.marque img{width:50px;height:33px;object-fit:cover;border-radius:6px}
+.marque span{font-family:'Great Vibes',cursive;font-size:30px;line-height:1}
+.liens{display:flex;gap:clamp(14px,2vw,28px);margin:0 auto}
+.liens a{font-size:14.5px;font-weight:500;position:relative;padding:6px 0;transition:.3s}
+.liens a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--vin);transition:.35s;transform:translateX(-50%)}
+.liens a:hover,.liens a.actif{color:var(--vin)}
+.liens a:hover::after,.liens a.actif::after{width:100%}
+.outils{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.liens+.outils{margin-left:0}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;transition:.3s}
+.ico:hover{background:var(--beige)}
+.ico svg{width:21px;height:21px;stroke:var(--txt);fill:none;stroke-width:1.8}
+.ico .pastille{position:absolute;top:4px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--vin);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:.4s cubic-bezier(.2,1.6,.4,1)}
+.ico .pastille.on{transform:scale(1)}
+.nav .btn{padding:12px 22px;font-size:14px}
+
+.recherche-pan{position:fixed;inset:0;background:rgba(20,16,16,.55);z-index:90;opacity:0;visibility:hidden;transition:.35s;backdrop-filter:blur(6px)}
+.recherche-pan.on{opacity:1;visibility:visible}
+.recherche-box{max-width:720px;margin:90px auto 0;width:calc(100% - 28px);background:#fff;border-radius:24px;padding:22px;box-shadow:var(--ombre);transform:translateY(-20px);transition:.4s;max-height:calc(100vh - 140px);display:flex;flex-direction:column}
+.recherche-pan.on .recherche-box{transform:none}
+.recherche-box input{width:100%;border:0;border-bottom:2px solid var(--beige2);font:inherit;font-family:var(--serif);font-size:24px;padding:8px 4px 14px;outline:none}
+.recherche-box input:focus{border-color:var(--vin)}
+.res{overflow:auto;margin-top:10px}
+.res a{display:flex;align-items:center;gap:14px;padding:10px 8px;border-radius:12px;transition:.2s}
+.res a:hover{background:var(--creme)}
+.res img{width:38px;height:56px;object-fit:contain}
+.res .ph{width:38px;height:56px;border-radius:8px;object-fit:cover}
+.res small{color:var(--gris);display:block}
+
+.hero{padding:0;background:var(--beige);overflow:hidden;position:relative;transition:background .9s}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:min(86vh,780px);gap:20px;position:relative}
+.hero .mot-fond{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:800;font-size:clamp(120px,22vw,340px);color:rgba(90,22,34,.06);white-space:nowrap;pointer-events:none;letter-spacing:-.04em}
+.hero-txt{position:relative;z-index:2;padding:40px 0}
+.hero-txt .eyebrow{display:inline-flex;align-items:center;gap:10px}
+.hero-txt .eyebrow::before{content:"";width:34px;height:1.5px;background:var(--or)}
+.hero .titre-hero{font-family:var(--serif);font-size:clamp(46px,7.2vw,104px);line-height:.98;font-weight:800;color:var(--vin);margin:18px 0 20px;letter-spacing:-.02em}
+.hero .titre-hero em{font-weight:500;font-style:italic;color:var(--anthra)}
+.hero .titre-hero .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero .titre-hero .l>span{display:block;animation:monte 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero .titre-hero .l:nth-child(2)>span{animation-delay:.12s}
+@keyframes monte{from{transform:translateY(105%)}}
+.hero p.sous{color:var(--gris);font-size:clamp(15px,1.5vw,18px);max-width:470px;animation:fade 1s .4s both}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;animation:fade 1s .55s both}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+.hero-nav{display:flex;align-items:center;gap:14px;margin-top:44px;animation:fade 1s .7s both}
+.hero-nav button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(35,27,25,.25);font-size:20px;transition:.3s}
+.hero-nav button:hover{background:var(--noir);color:#fff;border-color:var(--noir)}
+.hero-nav .points{display:flex;gap:8px;margin-left:8px}
+.hero-nav .points i{width:8px;height:8px;border-radius:4px;background:rgba(35,27,25,.2);transition:.4s;cursor:pointer}
+.hero-nav .points i.on{width:28px;background:var(--vin)}
+.hero-nav .nom{font-size:13px;color:var(--gris);margin-left:auto}
+.scene{position:relative;height:min(78vh,700px);display:grid;place-items:center}
+.scene .disque{position:absolute;width:min(78%,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff8,transparent 60%),var(--disque,#e2cfb6);transition:background .9s;animation:pulse 7s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.scene .anneau{position:absolute;width:min(94%,590px);aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(90,22,34,.18);animation:tourne 60s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.bouteille-hero{position:relative;z-index:3;height:88%;max-height:640px;display:flex;align-items:flex-end;justify-content:center;transition:transform .2s ease-out;will-change:transform}
+.bouteille-hero img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(50,10,15,.35));animation:flotte 5s ease-in-out infinite}
+.bouteille-hero img.sort{animation:sort .45s cubic-bezier(.7,0,.3,1) forwards}
+.bouteille-hero img.entre{animation:entre .8s cubic-bezier(.2,.8,.2,1),flotte 5s .8s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-14px) rotate(1.2deg)}}
+@keyframes sort{to{transform:translateY(40px) rotate(-12deg) scale(.85);opacity:0}}
+@keyframes entre{from{transform:translateY(-60px) rotate(10deg) scale(.9);opacity:0}}
+.ombre-sol{position:absolute;bottom:4%;width:180px;height:26px;border-radius:50%;background:radial-gradient(rgba(40,10,10,.35),transparent 70%);z-index:2;animation:ombreSol 5s ease-in-out infinite}
+@keyframes ombreSol{50%{transform:scaleX(.8);opacity:.7}}
+.bulle{position:absolute;z-index:4;width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:var(--ombre);display:grid;place-items:center;text-align:center;animation:bulle 6s ease-in-out infinite}
+.bulle b{display:block;font-family:var(--serif);font-size:26px;line-height:1;color:var(--vin)}
+.bulle small{font-size:10.5px;color:var(--gris);line-height:1.2;display:block;margin-top:3px;padding:0 8px}
+.bulle.b1{top:12%;left:2%}.bulle.b2{bottom:16%;left:0;animation-delay:-2s;width:92px;height:92px}.bulle.b3{top:22%;right:0;animation-delay:-4s;background:var(--vin)}
+.bulle.b3 b,.bulle.b3 small{color:#fff}
+@keyframes bulle{50%{transform:translateY(-12px)}}
+.fiche-hero{position:absolute;right:2%;bottom:10%;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-radius:18px;padding:14px 16px;box-shadow:var(--ombre);min-width:200px;max-width:240px}
+.fiche-hero small{color:var(--gris);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.fiche-hero b{display:block;font-family:var(--serif);font-size:18px;color:var(--vin);line-height:1.2;margin:2px 0 8px}
+.fiche-hero button{font-size:13px;font-weight:600;color:var(--vin)}
+
+.garanties{background:#fff;border-bottom:1px solid #eee3d6}
+.garanties .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.garantie{display:flex;align-items:center;gap:14px;padding:26px 18px;border-right:1px solid #f0e6da}
+.garantie:last-child{border-right:0}
+.garantie .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--creme);display:grid;place-items:center;transition:.4s}
+.garantie:hover .ic{background:var(--vin);transform:rotate(-8deg)}
+.garantie .ic svg{width:24px;height:24px;stroke:var(--vin);fill:none;stroke-width:1.7;transition:.4s}
+.garantie:hover .ic svg{stroke:#fff}
+.garantie b{display:block;font-size:14.5px}
+.garantie span{font-size:12.5px;color:var(--gris)}
+
+.marquee{background:var(--vin);color:#fff;overflow:hidden;padding:20px 0;white-space:nowrap;transform:rotate(-1.2deg);margin:-6px -10px 0;position:relative;z-index:3}
+.marquee .piste{display:inline-flex;gap:40px;animation:defile2 32s linear infinite;font-family:var(--serif);font-size:clamp(22px,3vw,34px);font-style:italic}
+.marquee .piste span::after{content:"✦";color:var(--or);margin-left:40px;font-style:normal;font-size:.7em;vertical-align:middle}
+@keyframes defile2{to{transform:translateX(-50%)}}
+
+.promos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.promo{border-radius:var(--r);overflow:hidden;position:relative;min-height:330px;display:flex;align-items:center;padding:40px;color:#fff;isolation:isolate}
+.promo.p1{background:linear-gradient(120deg,#6a6160,#3c3534)}
+.promo.p2{background:linear-gradient(120deg,var(--vin2),#1c0a0e)}
+.promo .cadre{position:absolute;inset:22px;border:1px solid rgba(255,255,255,.35);border-radius:14px;z-index:-1}
+.promo img{position:absolute;right:8%;bottom:-6%;height:110%;width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.5));transition:transform .9s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.promo:hover img{transform:translateY(-10px) rotate(-5deg) scale(1.04)}
+.promo .c{max-width:58%}
+.promo small{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--or2)}
+.promo h3{font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);line-height:1.08;margin:10px 0 18px}
+.promo .btn{padding:11px 20px;font-size:13px;border:1px solid rgba(255,255,255,.6);color:#fff}
+.promo .btn:hover{background:#fff;color:var(--noir)}
+
+.tete{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.04);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--gris);transition:.3s;white-space:nowrap}
+.tabs button.on{background:var(--noir);color:#fff}
+.carte .tabs{background:var(--creme)}
+.produits{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:34px 22px}
+.prod{position:relative;cursor:pointer;animation:apparait .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes apparait{from{opacity:0;transform:translateY(30px)}}
+.prod .vitrine{position:relative;height:340px;border-radius:200px 200px var(--r) var(--r);background:linear-gradient(180deg,var(--beige) 0%,#f3ebdf 100%);display:flex;align-items:flex-end;justify-content:center;padding:44px 20px 30px;overflow:hidden;transition:.5s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .vitrine{background:linear-gradient(180deg,var(--beige2),var(--beige));box-shadow:var(--ombre)}
+.prod .vitrine::before{content:"";position:absolute;left:50%;bottom:26px;width:62%;height:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(60,20,20,.28),transparent 70%)}
+.prod .vitrine img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .vitrine img{transform:translateY(-12px) rotate(-4deg) scale(1.04)}
+.prod .coeur{position:absolute;top:130px;right:14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:.3s;z-index:2}
+.prod .coeur svg{width:18px;height:18px;stroke:var(--vin);fill:none;stroke-width:2;transition:.3s}
+.prod .coeur.on svg{fill:var(--vin)}
+.prod .coeur:hover{transform:scale(1.12)}
+.prod .plus{position:absolute;left:50%;top:318px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--noir);color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:.35s;z-index:2}
+.prod .plus:hover{background:var(--vin);transform:translateX(-50%) rotate(90deg) scale(1.08)}
+.prod .infos{text-align:center;padding-top:30px}
+.prod .reg{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--or);font-weight:700}
+.prod h3{font-family:var(--serif);font-size:19px;line-height:1.2;margin:4px 0 2px}
+.prod .p{font-weight:700;color:var(--vin);font-size:15px}
+.ribbon{position:absolute;top:24px;left:50%;transform:translateX(-50%);background:var(--vin);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:4px 10px;border-radius:999px;white-space:nowrap;z-index:2}
+.catalogue{padding-top:clamp(34px,5vw,60px)}
+.note-demo{text-align:center;font-size:13px;color:var(--gris);margin-top:40px}
+
+.domaines{background:var(--noir);color:#fff;text-align:center;overflow:hidden}
+.domaines .h2{color:#fff}
+.domaines .lead{color:rgba(255,255,255,.65);margin:12px auto 0}
+.carrousel{position:relative;height:540px;margin-top:30px}
+.carrousel .arc{position:absolute;left:50%;bottom:-40%;width:min(1100px,150%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 30%,rgba(201,162,74,.22),rgba(90,22,34,.25) 45%,transparent 70%)}
+.carrousel .item{position:absolute;left:50%;bottom:90px;height:360px;transform-origin:bottom center;transition:all .8s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.carrousel .item img{height:100%;width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.carrousel .legende{position:absolute;left:0;right:0;bottom:0}
+.carrousel .legende h3{font-family:var(--serif);font-size:28px;line-height:1.2}
+.carrousel .legende p{color:var(--or2);font-weight:600}
+.carrousel .fl{position:absolute;top:42%;width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:22px;z-index:20;transition:.3s}
+.carrousel .fl:hover{background:#fff;color:var(--noir)}
+.carrousel .fl.g{left:3%}.carrousel .fl.d{right:3%}
+.mini-noms{display:flex;justify-content:center;gap:10px 28px;margin-top:20px;flex-wrap:wrap}
+.mini-noms button{font-size:13px;color:rgba(255,255,255,.5);transition:.3s;padding:4px 0;border-bottom:1.5px solid transparent}
+.mini-noms button.on{color:#fff;border-color:var(--or)}
+
+.offre .wrap{display:grid;grid-template-columns:1fr 1.25fr 1fr;border-radius:var(--r);overflow:hidden;min-height:340px;padding:0;width:calc(100% - 2*var(--pad));max-width:1152px}
+.offre .col{position:relative;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;min-height:300px}
+.offre .col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.offre .col:hover img{transform:scale(1.07)}
+.offre .col::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(20,12,12,.88));z-index:1}
+.offre .col>*:not(img){position:relative;z-index:2}
+.offre .col h3{font-family:var(--serif);font-size:28px;line-height:1.1}
+.offre .col a{font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:8px 16px;align-self:flex-start;margin-top:14px;transition:.3s}
+.offre .col a:hover{background:#fff;color:var(--noir)}
+.offre .centre{background:var(--vin);justify-content:center;align-items:center;text-align:center}
+.offre .centre::before{display:none}
+.offre .centre .eyebrow{color:var(--or2)}
+.offre .centre h3{font-size:clamp(28px,3vw,40px);margin:10px 0 6px}
+.offre .centre a.btn{align-self:center;border:0;padding:14px 26px;font-size:14px}
+.compte{display:flex;gap:12px;margin:20px 0 22px;justify-content:center}
+.compte div{width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-content:center;background:rgba(255,255,255,.06)}
+.compte b{font-family:var(--serif);font-size:24px;line-height:1}
+.compte small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+
+.carte{background:#fff}
+.plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.plat{display:flex;gap:14px;align-items:center;background:var(--creme);border-radius:20px;padding:12px;transition:.4s cubic-bezier(.2,.8,.2,1);animation:apparait .6s both}
+.plat:hover{background:var(--beige);transform:translateY(-4px)}
+.plat .ph{flex:none;width:96px;height:96px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--vin),var(--vin3));display:grid;place-items:center;color:rgba(255,255,255,.5);font-size:32px}
+.plat .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.plat:hover .ph img{transform:scale(1.1)}
+.plat .t{flex:1;min-width:0}
+.plat h4{font-family:var(--serif);font-size:17px;line-height:1.2}
+.plat p{font-size:12.5px;color:var(--gris);margin:3px 0 5px}
+.plat .px{font-weight:700;color:var(--vin);font-size:14.5px}
+.plat .px small{color:var(--gris);font-weight:500}
+.badge{display:inline-block;font-size:10px;font-weight:700;background:var(--or);color:var(--noir);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:3px;font-family:Inter}
+.ajout{flex:none;width:40px;height:40px;border-radius:50%;background:var(--noir);color:#fff;font-size:20px;transition:.3s}
+.ajout:hover{background:var(--vin);transform:rotate(90deg)}
+.qte{display:flex;align-items:center;gap:8px;font-weight:700;flex:none}
+.qte button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--noir);font-size:16px;line-height:1}
+
+.accords{background:var(--beige)}
+.accords .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.choix{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.choix button{padding:11px 18px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;transition:.3s}
+.choix button:hover{background:var(--beige2)}
+.choix button.on{background:var(--vin);color:#fff}
+.reco{background:#fff;border-radius:32px;padding:clamp(22px,3.5vw,40px);display:flex;gap:30px;align-items:center;box-shadow:var(--ombre);min-height:360px}
+.reco .img{flex:none;width:130px;height:310px;display:flex;align-items:flex-end;justify-content:center}
+.reco .img img{max-height:100%;width:auto;object-fit:contain;animation:entre .8s cubic-bezier(.2,.8,.2,1)}
+.reco .type{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--or);font-weight:700}
+.reco h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.12;margin:8px 0 10px;color:var(--vin)}
+.reco p{color:var(--gris);font-size:14.5px}
+.reco .tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.reco .tags span{font-size:12px;background:var(--creme);border-radius:999px;padding:5px 11px}
+.reco .btn{white-space:normal;text-align:center}
+.anim{animation:fade .6s both}
+
+.maison .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.photos{position:relative;height:560px}
+.photos figure{position:absolute;border-radius:28px;overflow:hidden;box-shadow:var(--ombre)}
+.photos figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.photos figure:hover img{transform:scale(1.07)}
+.photos .f1{left:0;top:0;width:62%;height:74%}
+.photos .f2{right:0;top:12%;width:44%;height:42%;transform:rotate(3deg)}
+.photos .f3{right:6%;bottom:0;width:52%;height:40%;transform:rotate(-2deg)}
+.photos .tampon{position:absolute;left:40%;bottom:4%;width:120px;height:120px;z-index:3}
+.photos .tampon svg{width:100%;height:100%;animation:tourne 18s linear infinite}
+.photos .tampon b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.stat{background:#fff;border-radius:20px;padding:18px;text-align:center}
+.stat b{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);color:var(--vin);line-height:1;display:block}
+.stat span{font-size:12.5px;color:var(--gris)}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.atouts div{display:flex;gap:10px;align-items:center;font-size:14px}
+.atouts i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--beige);display:grid;place-items:center;flex:none}
+.signature{font-family:'Great Vibes',cursive;font-size:34px;color:var(--vin);margin-top:20px}
+
+.avis{background:var(--vin);color:#fff;overflow:hidden}
+.avis .h2{color:#fff}
+.avis-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.notes{display:flex;gap:30px}
+.notes div{text-align:center}
+.notes b{font-family:var(--serif);font-size:48px;line-height:1;color:var(--or2);display:block}
+.notes span{font-size:12.5px;opacity:.75}
+.cartes-avis{display:flex;gap:18px;margin-top:40px;width:max-content;animation:defile2 40s linear infinite}
+.cartes-avis:hover{animation-play-state:paused}
+.ca{width:310px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;flex:none}
+.ca .et{color:var(--or2);letter-spacing:3px}
+.ca h4{font-family:var(--serif);font-size:20px;margin:8px 0 6px}
+.ca p{font-size:14px;opacity:.78}
+.ca small{display:block;margin-top:10px;font-size:11.5px;opacity:.55}
+
+.grille{columns:4 230px;column-gap:14px;margin-top:36px}
+.grille figure{break-inside:avoid;margin-bottom:14px;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative}
+.grille img{width:100%;transition:transform 1s,filter .5s}
+.grille figure:hover img{transform:scale(1.06);filter:brightness(.8)}
+.lightbox{position:fixed;inset:0;background:rgba(10,6,5,.94);z-index:120;display:none;align-items:center;justify-content:center}
+.lightbox.on{display:flex}
+.lightbox img{max-height:86vh;max-width:92vw;border-radius:12px;animation:fade .4s}
+.lightbox button{position:absolute;color:#fff;font-size:28px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.1)}
+.lb-x{top:18px;right:18px}.lb-p{left:18px;top:50%}.lb-n{right:18px;top:50%}
+.lightbox .leg{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:14px}
+
+.resa{background:var(--beige)}
+.resa .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.formulaire{background:#fff;border-radius:32px;padding:clamp(22px,4vw,40px);box-shadow:var(--ombre)}
+.etapes{display:flex;gap:8px;margin-bottom:24px}
+.etapes i{flex:1;height:4px;border-radius:4px;background:#eee2d6;transition:.5s}
+.etapes i.on{background:var(--vin)}
+.etape{display:none}.etape.on{display:block;animation:fade .5s}
+.etape h3{font-family:var(--serif);font-size:28px;color:var(--vin);margin-bottom:18px}
+.champ{margin-bottom:16px}
+.champ label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.champ input,.champ textarea{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid #e9dccd;font:inherit;font-size:15px;background:var(--creme);outline:none;transition:.3s}
+.champ input:focus,.champ textarea:focus{border-color:var(--vin3);background:#fff}
+.ligne2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pastilles{display:flex;flex-wrap:wrap;gap:8px}
+.pastilles button{padding:10px 14px;border-radius:12px;border:1.5px solid #e9dccd;font-size:14px;background:var(--creme);transition:.25s}
+.pastilles button.on{background:var(--noir);border-color:var(--noir);color:#fff}
+.compteur{display:flex;align-items:center;gap:16px}
+.compteur button{width:44px;height:44px;border-radius:50%;border:1.5px solid #e9dccd;font-size:20px;background:var(--creme)}
+.compteur b{font-size:22px;min-width:30px;text-align:center}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.zones button{border-radius:16px;border:1.5px solid #e9dccd;padding:14px 6px;background:var(--creme);font-size:13px;transition:.25s}
+.zones button span{display:block;font-size:24px;margin-bottom:4px}
+.zones button.on{border-color:var(--vin);background:#fbeef0}
+.resa-pied{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.confirm{text-align:center;padding:10px 0}
+.confirm .ok{width:84px;height:84px;border-radius:50%;background:#2e8b57;color:#fff;font-size:44px;display:grid;place-items:center;margin:0 auto 16px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.recap{background:var(--creme);border-radius:16px;padding:16px;text-align:left;font-size:14.5px;margin:18px 0}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.resa-cote{position:sticky;top:110px}
+.resa-cote .photo{border-radius:32px;overflow:hidden;height:380px;margin-top:26px;position:relative}
+.resa-cote .photo img{width:100%;height:100%;object-fit:cover}
+.resa-cote .photo span{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+
+.acces .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,5vw,60px)}
+.infos-acces{display:flex;flex-direction:column;gap:20px}
+.info{display:flex;gap:14px}
+.info .ic{flex:none;width:48px;height:48px;border-radius:16px;background:var(--vin);color:#fff;display:grid;place-items:center;font-size:20px}
+.info b{display:block;color:var(--vin)}
+.info span,.info a{font-size:14.5px;color:var(--gris)}
+.horaires{width:100%;font-size:14.5px;border-collapse:collapse}
+.horaires td{padding:6px 0;border-bottom:1px dashed #e3d5c7}
+.horaires td:last-child{text-align:right;font-weight:600}
+.horaires tr.auj td{color:var(--vin);font-weight:700}
+.geo{border-radius:32px;overflow:hidden;min-height:460px;box-shadow:var(--ombre);position:relative;background:#ddd}
+.geo iframe{width:100%;height:100%;min-height:460px;border:0;display:block;filter:sepia(.25) saturate(.9)}
+.geo .badge-geo{position:absolute;left:16px;top:16px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--ombre);font-size:13px}
+
+footer{background:var(--noir);color:rgba(255,255,255,.7);padding:70px 0 0;font-size:14px;overflow:hidden}
+footer .grille-f{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px}
+footer h4{color:#fff;font-size:13px;margin-bottom:12px;letter-spacing:.14em;text-transform:uppercase}
+footer a:hover{color:var(--or2)}
+.news{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:5px;margin-top:10px}
+.news input{flex:1;background:none;border:0;color:#fff;padding:0 14px;font:inherit;outline:none;min-width:0}
+.news button{background:var(--or);color:var(--noir);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px}
+.geant{font-family:'Great Vibes',cursive;font-size:clamp(56px,15vw,230px);line-height:1.1;color:var(--vin2);text-align:center;margin:40px 0 -0.12em;white-space:nowrap}
+.bas{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
+
+.voile{position:fixed;inset:0;background:rgba(20,10,10,.5);z-index:100;opacity:0;visibility:hidden;transition:.4s}
+.voile.on{opacity:1;visibility:visible}
+.volet{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:110;transform:translateX(105%);transition:.6s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.volet.on{transform:none}
+.volet .t{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0e6dc}
+.volet .t h3{font-family:var(--serif);font-size:26px;color:var(--vin)}
+.volet .t button{font-size:28px;color:var(--gris)}
+.volet .l{flex:1;overflow:auto;padding:8px 24px}
+.li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #f4ece4}
+.li .mi{width:48px;height:64px;flex:none;border-radius:12px;background:var(--creme);display:grid;place-items:center;overflow:hidden}
+.li .mi img{max-height:56px;width:auto}
+.li .mi img.ph{width:100%;height:100%;max-height:none;object-fit:cover}
+.li .tx{flex:1;min-width:0;font-size:14px}
+.li .tx small{display:block;color:var(--gris)}
+.volet .b{padding:20px 24px;border-top:1px solid #f0e6dc}
+.modes{display:flex;gap:8px;margin-bottom:14px}
+.modes button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid #e9dccd;font-size:13px;font-weight:600}
+.modes button.on{border-color:var(--vin);background:#fbeef0;color:var(--vin)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
+.vide{text-align:center;color:var(--gris);padding:50px 0}
+
+.fiche{position:fixed;inset:0;z-index:115;display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none}
+.fiche .boite{width:min(980px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--creme);border-radius:36px;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(40px) scale(.97);transition:.5s cubic-bezier(.2,.8,.2,1);position:relative}
+.fiche.on{pointer-events:auto}
+.fiche.on .boite{opacity:1;transform:none}
+.fiche .visuel{background:var(--beige);border-radius:36px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:50px 30px 40px;min-height:520px;overflow:hidden}
+.fiche .visuel::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#fff6;top:14%}
+.fiche .visuel img{position:relative;max-height:440px;width:auto;filter:drop-shadow(0 30px 30px rgba(50,10,15,.3))}
+.fiche .visuel img.multiply{filter:none}
+.fiche.on .visuel img{animation:entre .8s .1s cubic-bezier(.2,.8,.2,1) both}
+.fiche .txt{padding:40px 36px}
+.fiche .fermer{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:24px;z-index:3}
+.fiche h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,46px);line-height:1.02;color:var(--anthra);margin:8px 0 18px}
+.fiche .lab{font-size:12.5px;font-weight:700;margin:16px 0 8px}
+.tailles{display:flex;gap:10px;flex-wrap:wrap}
+.tailles button{border:1.5px solid #e2d4c3;border-radius:14px;padding:8px 12px;font-size:12.5px;text-align:center;transition:.25s;background:#fff}
+.tailles button svg{display:block;margin:0 auto 4px;height:30px;width:14px}
+.tailles button.on{border-color:var(--noir);background:var(--noir);color:#fff}
+.tailles button.on svg path{fill:#fff}
+.fiche .kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.fiche .kv div{background:#fff;border-radius:14px;padding:10px 14px;font-size:13px}
+.fiche .kv small{display:block;color:var(--gris);font-size:11.5px}
+.fiche .desc{font-size:14px;color:var(--gris);margin-top:16px}
+.fiche .achat{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;flex-wrap:wrap}
+.fiche .achat .px{font-family:var(--serif);font-size:30px;font-weight:700}
+.fiche .achat .px small{font-family:Inter;font-size:12px;color:var(--gris);font-weight:500;display:block}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,211,102,.45);transition:.3s}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:30px;height:30px;fill:#fff}
+.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-160%);background:var(--noir);color:#fff;padding:13px 20px;border-radius:14px;z-index:130;font-size:14px;transition:.5s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.progression{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--or),var(--vin3));z-index:150;width:0}
+.vol{position:fixed;z-index:140;width:46px;height:70px;pointer-events:none;transition:all .8s cubic-bezier(.6,-.2,.3,1)}
+.vol img{width:100%;height:100%;object-fit:contain}
+.tabbar{display:none}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.vu{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}
+
+@media (max-width:1100px){
+  .liens{display:none}.nav .btn.resa-btn{display:none}
+  .garanties .wrap{grid-template-columns:1fr 1fr}
+  .garantie:nth-child(2){border-right:0}.garantie:nth-child(-n+2){border-bottom:1px solid #f0e6da}
+  footer .grille-f{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:10px}
+  .hero-txt{padding:30px 0 0;text-align:center}
+  .hero-txt .eyebrow::before{display:none}
+  .hero p.sous{margin:0 auto}
+  .hero .actions,.hero-nav{justify-content:center}
+  .hero-nav{margin-top:28px}
+  .hero-nav .nom{display:none}
+  .scene{height:520px}
+  .promos .wrap,.accords .wrap,.maison .wrap,.resa .wrap,.acces .wrap{grid-template-columns:1fr}
+  .offre .wrap{grid-template-columns:1fr 1fr}
+  .offre .centre{grid-column:1/-1;order:-1}
+  .offre .col{min-height:240px}
+  .fiche .boite{grid-template-columns:1fr}
+  .fiche .visuel{min-height:340px;padding:30px}
+  .fiche .visuel img{max-height:300px}
+  .resa-cote{position:static}
+  .photos{height:460px}
+}
+@media (max-width:640px){
+  body{padding-bottom:84px}
+  .topbar .droite{display:none}
+  .nav .wrap{height:64px;gap:10px}
+  .marque span{font-size:24px}.marque img{width:42px;height:28px}
+  .outils .ico.panier-ico{display:none}
+  .scene{height:430px}
+  .bulle{width:84px;height:84px}.bulle b{font-size:20px}.bulle small{font-size:9.5px}
+  .bulle.b2{width:76px;height:76px}
+  .fiche-hero{display:none}
+  .garantie{padding:18px 8px;gap:10px;flex-direction:column;text-align:center}.garantie .ic{width:40px;height:40px}.garantie b{font-size:13px}.garantie span{font-size:11.5px}
+  .promo{min-height:260px;padding:28px}.promo .c{max-width:62%}.promo img{right:0}
+  .produits{grid-template-columns:1fr 1fr;gap:26px 12px}
+  .prod .vitrine{height:250px;padding:40px 12px 24px}
+  .prod .plus{top:228px}
+  .prod h3{font-size:16px}
+  .prod .coeur{width:34px;height:34px;top:96px;right:8px}
+  .ribbon{top:18px;font-size:9.5px}
+  .carrousel{height:470px}.carrousel .item{height:280px;bottom:100px}
+  .carrousel .fl{display:none}
+  .carrousel .legende h3{font-size:22px}
+  .offre .wrap{grid-template-columns:1fr}
+  .compte div{width:62px;height:62px}
+  .plats{grid-template-columns:1fr}
+  .reco{flex-direction:column;text-align:center}.reco .tags{justify-content:center}
+  .reco .img{height:240px}
+  .stats{gap:8px}.stat{padding:14px 6px}
+  .atouts{grid-template-columns:1fr}
+  .photos{height:380px}
+  .grille{columns:2 140px;column-gap:10px}
+  .ligne2{grid-template-columns:1fr}
+  footer .grille-f{grid-template-columns:1fr}
+  .wa{bottom:96px;right:14px;width:52px;height:52px}
+  .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:var(--noir);border-radius:24px;height:64px;justify-content:space-around;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .tabbar a,.tabbar button{color:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;font-size:10.5px;gap:3px;position:relative}
+  .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .tabbar .centre{width:58px;height:58px;border-radius:50%;background:var(--or);color:var(--noir);margin-top:-30px;justify-content:center;box-shadow:0 0 0 6px var(--creme)}
+  .tabbar .centre svg{stroke:var(--noir)}
+  .tabbar .centre .pastille{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--vin);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+  .fiche{padding:0;align-items:flex-end}
+  .fiche .boite{border-radius:30px 30px 0 0;max-height:94vh}
+  .fiche .txt{padding:26px 22px 30px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progression" id="prog"></div>
+<div id="loader"><div>La Route des Vins</div></div>
+
+<div class="topbar"><div class="wrap">
+  <div class="defile"><span>Maquette de démonstration préparée par <b>RORO DEV</b> · Prix indicatifs · Livraison de vos bouteilles partout à Abidjan · Plus de 450 vins de 150 vignerons · Fromages du maître fromager Hubert Thuet</span></div>
+  <div class="droite"><span id="statut-top">● Ouvert</span><a href="tel:+2250759534498">07 59 53 44 98</a></div>
+</div></div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a href="#accueil" class="marque"><img src="img/logo.jpg" alt=""><span>La Route des Vins</span></a>
+  <nav class="liens"><a href="#selection">La cave</a><a href="#domaines">Domaines</a><a href="#carte">La carte</a><a href="#accords">Accords</a><a href="#maison">La maison</a><a href="#reserver">Réserver</a><a href="#acces">Accès</a></nav>
+  <div class="outils">
+    <button class="ico" onclick="rech(true)" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="ico fav" onclick="toast(favs.size?'❤️ '+favs.size+' vin(s) dans vos favoris':'Touchez ♡ sur un vin pour l\'ajouter à vos favoris')" aria-label="Favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="pastille" id="nb-fav">0</span></button>
+    <button class="ico panier-ico" onclick="volet(true)" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="pastille" id="nb-panier">0</span></button>
+    <a href="#reserver" class="btn btn-vin resa-btn">Réserver</a>
+  </div>
+</div></header>
+
+<section id="selection" class="catalogue"><div class="wrap">
+  <div class="tete"><div class="rv"><p class="eyebrow">La cave</p><h1 class="h2">Notre <em>catalogue</em></h1><p class="lead" style="margin-top:8px">Touchez une bouteille pour voir sa fiche, ou + pour l'ajouter au panier.</p></div><div class="tabs rv d1" id="tabs"></div></div>
+  <div class="produits" id="produits"></div>
+  <p class="note-demo">Bouteilles d'exemple pour la démonstration, prix indicatifs. La vraie cave et ses prix seront ajoutés par l'équipe.</p>
+</div></section>
+
+<section class="hero" id="accueil">
+  <div class="mot-fond" id="mot-fond">Rouge</div>
+  <div class="wrap">
+    <div class="hero-txt">
+      <p class="eyebrow">Cave · Bar à vins · Zone 4</p>
+      <h2 class="titre-hero"><span class="l"><span>La cave</span></span><span class="l"><span><em>d'exception</em></span></span></h2>
+      <p class="sous">Plus de 450 vins de 150 vignerons, à déguster sous la vigne ou à emporter chez vous. Bordeaux, Bourgogne, Champagne… et les conseils d'un vrai caviste.</p>
+      <div class="actions"><a href="#selection" class="btn btn-noir">Découvrir la cave →</a><a href="#reserver" class="btn btn-ligne">Réserver une table</a></div>
+      <div class="hero-nav"><button onclick="hero(-1)" aria-label="Précédent">←</button><button onclick="hero(1)" aria-label="Suivant">→</button><div class="points" id="points"></div><span class="nom" id="hero-nom"></span></div>
+    </div>
+    <div class="scene" id="scene">
+      <div class="anneau"></div><div class="disque" id="disque"></div>
+      <div class="bulle b1"><div><b data-n="450">0</b><small>vins en cave</small></div></div>
+      <div class="bulle b2"><div><b data-n="4.7" data-dec="1">0</b><small>Tripadvisor</small></div></div>
+      <div class="bulle b3"><div><b data-n="150">0</b><small>vignerons</small></div></div>
+      <div class="bouteille-hero" id="bh"><img id="hero-img" src="img/vins/purcari.png" alt=""></div>
+      <div class="ombre-sol"></div>
+      <div class="fiche-hero"><small id="fh-reg"></small><b id="fh-nom"></b><button onclick="ouvrirFiche(HERO[hi])">Voir la bouteille →</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="garanties"><div class="wrap">
+  <div class="garantie"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><div><b>Livraison à Abidjan</b><span>Vos bouteilles chez vous</span></div></div>
+  <div class="garantie"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><div><b>Paiement facile</b><span>Carte, mobile money, espèces</span></div></div>
+  <div class="garantie"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"/></svg></div><div><b>Conseil du caviste</b><span>L'accord parfait</span></div></div>
+  <div class="garantie"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><circle cx="12" cy="18" r="3"/><path d="M15 6h3M15 10h3"/></svg></div><div><b>Cave climatisée</b><span>Conservation idéale</span></div></div>
+</div></div>
+
+<div class="marquee"><div class="piste" id="marquee"></div></div>
+
+<section class="promos" style="padding-bottom:0"><div class="wrap">
+  <div class="promo p1 rv"><div class="cadre"></div><img src="img/vins/champagne-devaux.png" alt=""><div class="c"><small>COFFRETS CADEAUX</small><h3>Offrez une bouteille d'exception</h3><a href="#selection" class="btn" onclick="setTab('bulles')">Choisir →</a></div></div>
+  <div class="promo p2 rv d1"><div class="cadre"></div><img src="img/vins/pinotage.png" alt=""><div class="c"><small>À EMPORTER</small><h3>Toute la cave, livrée chez vous</h3><a href="#selection" class="btn">Commander →</a></div></div>
+</div></section>
+
+
+
+<section class="domaines" id="domaines"><div class="wrap">
+  <p class="eyebrow rv">Les domaines</p>
+  <h2 class="h2 rv d1">Voyagez de <em>vigne en vigne</em></h2>
+  <p class="lead rv d2">Faites défiler les bouteilles, touchez celle qui vous plaît.</p>
+  <div class="carrousel" id="carrousel"><div class="arc"></div><button class="fl g" onclick="car(-1)" aria-label="Précédent">←</button><button class="fl d" onclick="car(1)" aria-label="Suivant">→</button><div class="legende"><h3 id="car-nom"></h3><p id="car-px"></p></div></div>
+  <div class="mini-noms" id="mini-noms"></div>
+</div></section>
+
+<section class="offre"><div class="wrap rv">
+  <div class="col"><img src="img/libres/raclette.jpg" alt=""><p class="eyebrow" style="color:var(--or2)">Tous les soirs</p><h3>Raclette &amp; fondue</h3><a href="#carte" onclick="setCat('fromages')">Voir les plats</a></div>
+  <div class="col centre"><p class="eyebrow">Prochaine soirée raclette</p><h3>Vendredi, 19h</h3><p style="opacity:.75;font-size:14px">Fromage qui coule, charcuterie et le vin qui va avec.</p>
+    <div class="compte"><div><b id="cj">0</b><small>jours</small></div><div><b id="ch">0</b><small>h</small></div><div><b id="cm">0</b><small>min</small></div><div><b id="cs">0</b><small>s</small></div></div>
+    <a href="#reserver" class="btn btn-or" data-occ="Soirée raclette">Réserver ma place</a></div>
+  <div class="col"><img src="img/maison/12-e2-77-cb-salle.jpg" alt=""><p class="eyebrow" style="color:var(--or2)">Sur demande</p><h3>Privatisez la salle</h3><a href="#reserver" data-occ="Privatisation">Demander un devis</a></div>
+</div></section>
+
+<section class="carte" id="carte"><div class="wrap">
+  <div class="tete"><div class="rv"><p class="eyebrow">La carte</p><h2 class="h2">À partager <em>ce soir</em></h2><p class="lead" style="margin-top:10px">Commandez depuis votre table en scannant le QR code, ou préparez votre commande à emporter.</p></div><div class="tabs rv d1" id="cats"></div></div>
+  <div class="plats" id="plats"></div>
+</div></section>
+
+<section class="accords" id="accords"><div class="wrap">
+  <div class="rv"><p class="eyebrow">Accords mets et vins</p><h2 class="h2">Quel vin avec <em>votre plat&nbsp;?</em></h2><p class="lead" style="margin-top:12px">Choisissez ce que vous mangez, notre caviste vous propose la bouteille.</p><div class="choix" id="choix"></div></div>
+  <div class="reco rv d1" id="reco"></div>
+</div></section>
+
+<section class="maison" id="maison"><div class="wrap">
+  <div class="photos rv">
+    <figure class="f1"><img src="img/maison/16-de-a1-f1-facade-route-des-vins.jpg" alt="La cour" loading="lazy"></figure>
+    <figure class="f2"><img src="img/maison/11-4b-ed-87-la-cave.jpg" alt="La cave" loading="lazy"></figure>
+    <figure class="f3"><img src="img/maison/11-4b-ed-90-la-banque-a-fromages.jpg" alt="La fromagerie" loading="lazy"></figure>
+    <div class="tampon"><svg viewBox="0 0 120 120"><defs><path id="cercle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#5a1622"/><text font-size="11.5" letter-spacing="3.2" fill="#e3c47a" font-family="Inter" font-weight="700"><textPath href="#cercle">LA ROUTE DES VINS · ZONE 4 · ABIDJAN ·</textPath></text></svg><b>🍇</b></div>
+  </div>
+  <div class="rv d1">
+    <p class="eyebrow">Notre maison</p><h2 class="h2">Un coin de France, <em>au cœur d'Abidjan</em></h2>
+    <p class="lead" style="margin-top:14px">On vient pour un verre, on reste pour la soirée. Une cave choisie chez 150 vignerons, les fromages de notre maître fromager, la charcuterie de Lyon, et une cour calme sous la vigne.</p>
+    <div class="stats"><div class="stat"><b data-n="450">0</b><span>vins</span></div><div class="stat"><b data-n="150">0</b><span>vignerons</span></div><div class="stat"><b data-n="35">0</b><span>plats</span></div></div>
+    <div class="atouts"><div><i>🧀</i>Maître fromager Hubert Thuet</div><div><i>🥓</i>Charcuterie Maison Sibilia</div><div><i>🌿</i>Terrasse sous la vigne</div><div><i>❄️</i>Salle climatisée</div></div>
+    <p class="signature">Franck et toute l'équipe</p>
+  </div>
+</div></section>
+
+<section class="avis" id="avis"><div class="wrap">
+  <div class="avis-tete"><div class="rv"><p class="eyebrow" style="color:var(--or2)">Ils en parlent</p><h2 class="h2">L'une des meilleures <em>adresses vin</em> d'Abidjan</h2></div>
+  <div class="notes rv d1"><div><b>4,7</b><span>41 avis Tripadvisor</span></div><div><b>4,4</b><span>plus de 260 avis Google</span></div></div></div>
+</div>
+<div style="overflow:hidden"><div class="cartes-avis" id="cartes-avis"></div></div>
+</section>
+
+<section id="galerie"><div class="wrap" style="text-align:center">
+  <p class="eyebrow rv">Galerie</p><h2 class="h2 rv d1">L'ambiance <em>en images</em></h2>
+  <div class="grille" id="grille" style="text-align:left"></div>
+</div></section>
+
+<section class="resa" id="reserver"><div class="wrap">
+  <div class="resa-cote rv"><p class="eyebrow">Réservation</p><h2 class="h2">Votre table <em>vous attend</em></h2><p class="lead" style="margin-top:12px">Confirmation rapide par WhatsApp. Au-delà de 10 personnes, pensez à la salle privée.</p>
+    <div class="photo"><img src="img/maison/2c-70-d8-6f-caption.jpg" alt="" loading="lazy"><span>🍷 Terrasse · Salle · Salle privée</span></div></div>
+  <form class="formulaire rv d1" id="resa" onsubmit="return false">
+    <div class="etapes"><i class="on"></i><i></i><i></i></div>
+    <div class="etape on" data-e="1"><h3>Quand venez-vous ?</h3>
+      <div class="ligne2"><div class="champ"><label for="r-date">Date</label><input type="date" id="r-date"></div>
+      <div class="champ"><label>Personnes</label><div class="compteur"><button type="button" onclick="pers(-1)">−</button><b id="r-pers">2</b><button type="button" onclick="pers(1)">+</button></div></div></div>
+      <div class="champ"><label>Heure</label><div class="pastilles" id="r-heures"></div></div>
+      <div class="champ"><label>Espace</label><div class="zones" id="r-zones"><button type="button" class="on" data-z="Terrasse"><span>🌿</span>Terrasse</button><button type="button" data-z="Salle"><span>🍷</span>Salle</button><button type="button" data-z="Salle privée"><span>🥂</span>Salle privée</button></div></div>
+    </div>
+    <div class="etape" data-e="2"><h3>Vos coordonnées</h3>
+      <div class="champ"><label for="r-nom">Nom</label><input id="r-nom" placeholder="Votre nom"></div>
+      <div class="champ"><label for="r-tel">Téléphone (WhatsApp)</label><input id="r-tel" type="tel" placeholder="07 00 00 00 00"></div>
+      <div class="champ"><label>Occasion</label><div class="pastilles" id="r-occ"></div></div>
+      <div class="champ"><label for="r-msg">Une demande particulière ?</label><textarea id="r-msg" rows="2" placeholder="Allergie, gâteau, bouteille à réserver…"></textarea></div>
+    </div>
+    <div class="etape" data-e="3"><div class="confirm" id="r-confirm"></div></div>
+    <div class="resa-pied" id="r-pied"><button type="button" class="btn" style="color:var(--gris);padding-left:0" id="r-prec" onclick="etape(-1)">← Retour</button><button type="button" class="btn btn-vin" id="r-suiv" onclick="etape(1)">Continuer →</button></div>
+  </form>
+</div></section>
+
+<section class="acces" id="acces"><div class="wrap">
+  <div class="infos-acces rv"><div><p class="eyebrow">Nous trouver</p><h2 class="h2">Venir <em>chez nous</em></h2></div>
+    <div class="info"><div class="ic">📍</div><div><b>Adresse</b><span>4 Impasse Bugeat, rue Paul Langevin<br>Zone 4C, Marcory, Abidjan<br><i>En venant du garage Mercedes</i></span></div></div>
+    <div class="info"><div class="ic">📞</div><div><b>Téléphone et WhatsApp</b><a href="tel:+2250759534498">07 59 53 44 98</a></div></div>
+    <div class="info"><div class="ic">🕐</div><div style="flex:1"><b>Horaires</b><table class="horaires" id="horaires"></table></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-vin" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=5.28813,-3.980142">🧭 Itinéraire</a><a class="btn btn-ligne" href="tel:+2250759534498">Appeler</a></div>
+  </div>
+  <div class="geo rv d1"><iframe loading="lazy" title="Plan" src="https://maps.google.com/maps?q=5.28813,-3.980142&z=16&output=embed"></iframe><div class="badge-geo"><b style="color:var(--vin)">La Route des Vins</b><br>Parking sur place</div></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="grille-f">
+    <div><a href="#accueil" class="marque" style="color:#fff"><img src="img/logo.jpg" alt=""><span>La Route des Vins</span></a><p style="margin-top:14px;max-width:300px">Cave, bar à vins, fromagerie et charcuterie. Sur place, à emporter et en livraison.</p></div>
+    <div><h4>La cave</h4><p><a href="#selection" onclick="setTab('rouge')">Rouges</a><br><a href="#selection" onclick="setTab('blanc')">Blancs</a><br><a href="#selection" onclick="setTab('rose')">Rosés</a><br><a href="#selection" onclick="setTab('bulles')">Champagnes</a></p></div>
+    <div><h4>Infos</h4><p><a href="#reserver">Réserver</a><br><a href="#carte">La carte</a><br><a href="#acces">Accès</a><br><a href="https://www.facebook.com/laroutedesvinsabidjan/" target="_blank" rel="noopener">Facebook</a></p></div>
+    <div><h4>Nos nouveautés</h4><p>Les arrivages et soirées, sur WhatsApp.</p><div class="news"><input id="news" type="tel" placeholder="Votre numéro"><button onclick="toast(document.getElementById('news').value.trim()?'✅ Merci ! Vous recevrez nos nouveautés':'Indiquez votre numéro')">OK</button></div></div>
+  </div>
+  <div class="geant">La Route des Vins</div>
+  <div class="bas"><span>© 2026 La Route des Vins · L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</span><span>Site réalisé par <b style="color:var(--or2)">RORO DEV</b></span></div>
+</div></footer>
+
+<nav class="tabbar">
+  <a href="#accueil"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg>Accueil</a>
+  <a href="#selection"><svg viewBox="0 0 24 24"><path d="M10 3h4v5c2 1 3 3 3 5v8H7v-8c0-2 1-4 3-5z"/></svg>Cave</a>
+  <button class="centre" onclick="volet(true)" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="pastille" id="nb-panier2" style="display:none">0</span></button>
+  <a href="#carte"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 3c3 0 4 2 4 5s-1 4-4 4M15 3v6a3 3 0 0 0 3 3v9"/></svg>Carte</a>
+  <a href="#reserver"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Réserver</a>
+</nav>
+
+<a class="wa" href="https://wa.me/2250759534498" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3 2.3 3.6 5.6 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg></a>
+
+<div class="recherche-pan" id="rech" onclick="if(event.target===this)rech(false)"><div class="recherche-box"><input id="q" placeholder="Un vin, un plat, une région…" autocomplete="off"><div class="res" id="res"></div></div></div>
+<div class="voile" id="voile" onclick="toutFermer()"></div>
+<aside class="volet" id="volet"><div class="t"><h3>Mon panier</h3><button onclick="volet(false)" aria-label="Fermer">×</button></div><div class="l" id="v-l"></div><div class="b" id="v-b"></div></aside>
+<div class="fiche" id="fiche" onclick="if(event.target===this)toutFermer()"><div class="boite" id="fiche-boite"></div></div>
+<div class="lightbox" id="lb"><button class="lb-x" onclick="lb(false)">×</button><button class="lb-p" onclick="lbNav(-1)">‹</button><img id="lb-img" alt=""><button class="lb-n" onclick="lbNav(1)">›</button><div class="leg" id="lb-leg"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const V='img/vins/',M='img/maison/',L='img/libres/';
+const F=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ')+' F';
+/* Vins : vraies photos de bouteilles (Wikimedia Commons), prix de démonstration */
+const VINS=[
+ {id:'purcari',c:'rouge',nom:'Negru de Purcari',reg:'Moldavie',img:'purcari.png',px:35000,alc:'14 %',cep:'Cabernet, Saperavi, Rara Neagră',desc:'Un grand rouge d\'Europe de l\'Est, dense et velouté, aux notes de fruits noirs, de cerise et d\'épices douces.',acc:'Viandes rouges, fromages affinés'},
+ {id:'angelus',c:'rouge',nom:'Château Angélus 2015',reg:'Saint-Émilion · Bordeaux',img:'angelus.jpg',px:0,alc:'14,5 %',cep:'Merlot, Cabernet franc',desc:'Premier Grand Cru Classé de Saint-Émilion. Une bouteille de collection, puissante et soyeuse.',acc:'Grandes occasions',w:1,tag:'Collection'},
+ {id:'petrus',c:'rouge',nom:'Pétrus 1981',reg:'Pomerol · Bordeaux',img:'petrus.png',px:0,alc:'13 %',cep:'Merlot',desc:'L\'un des vins les plus mythiques du monde. Pièce rare, disponible sur demande.',acc:'Pour les connaisseurs',tag:'Rare'},
+ {id:'annereaux',c:'rouge',nom:'Château des Annereaux',reg:'Lalande-de-Pomerol · Bordeaux',img:'lalande-pomerol.jpg',px:29000,alc:'14 %',cep:'Merlot, Cabernet franc',desc:'Le charme du Libournais : rond, gourmand, des tanins fondus et une belle longueur.',acc:'Plateau de fromages, côte de bœuf',w:1},
+ {id:'stjulien',c:'rouge',nom:'Duo Saint-Julien',reg:'Saint-Julien · Bordeaux',img:'saint-julien.png',px:79000,alc:'13,5 %',cep:'Cabernet sauvignon, Merlot',desc:'Château Branaire-Ducru et son second vin Duluc : le Médoc dans toute son élégance, en coffret de deux.',acc:'Viandes, gibier',tag:'Coffret'},
+ {id:'julienas',c:'rouge',nom:'Juliénas Vieilles Vignes',reg:'Beaujolais',img:'julienas.jpg',px:18500,alc:'13 %',cep:'Gamay',desc:'Un cru du Beaujolais fruité et gourmand, parfait servi légèrement frais.',acc:'Charcuterie, plats lyonnais',w:1},
+ {id:'crianza',c:'rouge',nom:'Cepa Gavilán Crianza',reg:'Ribera del Duero · Espagne',img:'crianza.jpg',px:21000,alc:'14 %',cep:'Tempranillo',desc:'Un rouge espagnol boisé et épicé, l\'allié naturel du jambon ibérique.',acc:'Pata Negra, chorizo',w:1},
+ {id:'pinotage',c:'rouge',nom:'L\'Avenir Pinotage',reg:'Stellenbosch · Afrique du Sud',img:'pinotage.png',px:32000,alc:'14 %',cep:'Pinotage',desc:'Le cépage emblématique de l\'Afrique du Sud : fruits rouges, notes fumées et tanins souples.',acc:'Grillades, plats épicés'},
+ {id:'chablis',c:'blanc',nom:'Chablis',reg:'Chablis · Bourgogne',img:'chablis.png',px:24000,alc:'12,5 %',cep:'Chardonnay',desc:'Minéral, tendu, avec une pointe d\'iode. Le blanc de Bourgogne par excellence.',acc:'Fruits de mer, saumon fumé, chèvre'},
+ {id:'chablis1',c:'blanc',nom:'Chablis 1er Cru Côte de Jouan',reg:'Chablis · Bourgogne',img:'chablis-1er-cru.png',px:34000,alc:'13 %',cep:'Chardonnay',desc:'Plus ample et plus long que le Chablis classique, avec des notes de fleurs blanches et de pierre à fusil.',acc:'Poissons, volaille à la crème',tag:'1er Cru'},
+ {id:'alsace',c:'blanc',nom:'Pinot Gris Vieilles Vignes',reg:'Alsace',img:'alsace-pinot-gris.jpg',px:22000,alc:'13 %',cep:'Pinot gris',desc:'Riche et légèrement fumé, avec des notes de fruits jaunes. Superbe avec les fromages.',acc:'Raclette, Munster, foie gras',w:1},
+ {id:'primeur',c:'blanc',nom:'Le Virant Primeur',reg:'Coteaux d\'Aix · Provence',img:'primeur-blanc.jpg',px:12500,alc:'12 %',cep:'Vermentino, Ugni blanc',desc:'Un blanc de l\'année, vif et désaltérant, idéal pour l\'apéritif en terrasse.',acc:'Apéritif, tapas',w:1},
+ {id:'rose',c:'rose',nom:'Shiraz Rosé',reg:'Australie',img:'rose.jpg',px:14500,alc:'12,5 %',cep:'Shiraz',desc:'Un rosé fruité aux arômes de fraise et de framboise, à servir bien frais.',acc:'Apéritif, salades, grillades',w:1},
+ {id:'devaux',c:'bulles',nom:'Champagne Devaux Blanc de Noirs',reg:'Champagne',img:'champagne-devaux.png',px:45000,alc:'12 %',cep:'Pinot noir',desc:'Des bulles fines et une belle vinosité. Le champagne des grandes tablées.',acc:'Saumon fumé, apéritif, fêtes'},
+ {id:'binet',c:'bulles',nom:'Champagne Binet Médaillon',reg:'Champagne',img:'champagne-binet.png',px:52000,alc:'12 %',cep:'Pinot noir, Chardonnay',desc:'Un champagne millésimé élégant, brioché, à la finale persistante.',acc:'Célébrations, fromages à pâte dure',tag:'Millésimé'}
+];
+const VB={};VINS.forEach(v=>{VB[v.id]=v;v.src=V+v.img});
+const COUL={tous:'Tous',rouge:'Rouges',blanc:'Blancs',rose:'Rosés',bulles:'Champagnes'};
+const COUL1={rouge:'Rouge',blanc:'Blanc',rose:'Rosé',bulles:'Champagne'};
+const DISQ={rouge:['#e3cdb8','#efe4d4','Rouge'],blanc:['#eee3bf','#f4eedb','Blanc'],rose:['#f2cfcf','#f7e6e3','Rosé'],bulles:['#dfe3cf','#eef0e3','Bulles']};
+const pxTxt=v=>v.px?F(v.px):'Sur demande';
+/* Plats : la carte du tableau noir */
+const CATS=[['signature','★ Incontournables'],['jambons','Jambons'],['charcut','Charcuterie'],['fromages','Fromages chauds'],['lyon','Plats de Lyon'],['mer','Mer'],['plateaux','Plateaux']];
+const P=[
+ ['rdv','charcut','Assiette « Route des Vins »','La signature de la maison',29900,M+'12-e2-77-a5-planche-bar.jpg','Signature',1],
+ ['manigo','fromages','Manigodine gratinée (500 g)','Ou Mont d\'Or, pommes de terre, charcuterie',39900,M+'28-5c-0e-76-manigodine-au-four-delicieux.jpg','Coup de cœur',1],
+ ['raclette','fromages','Raclette fermière des Alpes','Par personne, charcuterie et pommes vapeur',23900,L+'raclette.jpg','',1],
+ ['connais','plateaux','Plateau « Connaisseur »','10 fromages au choix',28900,M+'28-09-1c-3b-le-plateau-route-des.jpg','',1],
+ ['fondue','fromages','Fondue suisse 50/50','Gruyère et vacherin fribourgeois',26900,L+'fondue.jpg','',1],
+ ['pata','jambons','Lomo & Chorizo de Pata Negra','Nouveauté de la maison',19900,M+'29-e6-67-ac-caption.jpg','Nouveau',1],
+ ['pata24','jambons','Pata Negra 24 mois','Assiette / grande assiette',14900,L+'jambon2.jpg','',0,26000],
+ ['serrano','jambons','Jambon Serrano','Assiette / grande assiette',12500,M+'16-65-d3-06-photo1jpg.jpg','',0,19900],
+ ['parme','jambons','Jambon de Parme','Assiette / grande assiette',12500,L+'jambon.jpg','',0,19900],
+ ['speck','jambons','Speck','Assiette / grande assiette',12500,null,'',0,19900],
+ ['france','charcut','Assiette France','Saucissons et jambons français',17900,M+'16-65-d3-04-photo0jpg.jpg'],
+ ['corse','charcut','Assiette Corse','Charcuteries de l\'île de Beauté',26900,L+'charcuterie2.jpg'],
+ ['iber','charcut','Assiette Ibérique','Le meilleur de l\'Espagne',23500,L+'charcuterie.jpg'],
+ ['basque','charcut','Assiette Basque','Saveurs du Pays basque',23900],
+ ['sansporc','charcut','Assiette Sans Porc','Pour tous les goûts',17900],
+ ['terrines','charcut','Assiette de terrines','Pâtés et terrines de campagne',16500,M+'17-9d-f0-fe-photo0jpg.jpg'],
+ ['chasseur','charcut','Assiette du Chasseur','',19900],
+ ['apero','charcut','Apéro lyonnais','Pour partager entre amis',17900],
+ ['petmanigo','fromages','Petite Manigodine (250 g)','En format solo',29900,L+'montdor.jpg'],
+ ['raclettetr','fromages','Raclette truffée','Par personne',26900,L+'raclette2.jpg'],
+ ['racletteex','fromages','Raclette d\'exception','La sélection du maître fromager',35900],
+ ['tartif','fromages','Tartiflette au Reblochon','Lardons, oignons, pommes de terre',17900,L+'tartiflette.jpg'],
+ ['crozif','fromages','Croziflette','Crozets de Savoie et Reblochon',17900],
+ ['camembert','fromages','Camembert ou Reblochon au four','Pommes de terre, salade',19900],
+ ['morteau','lyon','Saucisse de Morteau','Pommes vapeur',19900,L+'morteau.jpg'],
+ ['andouillette','lyon','Andouillette','',24900],
+ ['saucpist','lyon','Saucisson chaud','',20500],
+ ['quenelle','lyon','Quenelle','',19900],
+ ['diots','lyon','Diots de Savoie','',19900],
+ ['moelle','lyon','Os à moelle','',14900],
+ ['saumon','mer','Saumon fumé d\'Écosse','',19900],
+ ['assmer','mer','Assiette de la mer','',20900],
+ ['sardbas','mer','Tapas de sardines','',7900],
+ ['calam','mer','Tapas de calamars','',7900],
+ ['portion','plateaux','La portion de fromage','À choisir au comptoir',2900,M+'17-9d-f0-ff-photo1jpg.jpg']
+].map(a=>({id:a[0],cat:a[1],nom:a[2],desc:a[3],px:a[4],img:a[5]||null,badge:a[6]||'',sig:a[7]||0,gd:a[8]||0,plat:1}));
+const PB={};P.forEach(p=>PB[p.id]=p);
+const item=id=>VB[id]||PB[id];
+
+const cart={};const favs=new Set();let tab='tous',cat='signature';
+
+/* HERO */
+const HERO=[VB.purcari,VB.chablis,VB.devaux,VB.pinotage];let hi=0,heroT;
+function hero(d){
+  hi=(hi+d+HERO.length)%HERO.length;const v=HERO[hi],img=document.getElementById('hero-img');
+  if(d!==0){img.className='sort';setTimeout(()=>{img.src=v.src;img.className='entre'},430)}
+  const dq=DISQ[v.c];document.getElementById('disque').style.setProperty('--disque',dq[0]);document.querySelector('.hero').style.background=dq[1];
+  document.getElementById('mot-fond').textContent=dq[2];
+  document.getElementById('fh-reg').textContent=v.reg;document.getElementById('fh-nom').textContent=v.nom;document.getElementById('hero-nom').textContent=v.nom;
+  document.getElementById('points').innerHTML=HERO.map((_,i)=>`<i class="${i===hi?'on':''}" onclick="hero(${i-hi})"></i>`).join('');
+  clearInterval(heroT);heroT=setInterval(()=>hero(1),6500);
+}
+const scene=document.getElementById('scene'),bh=document.getElementById('bh');
+scene.addEventListener('mousemove',e=>{const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bh.style.transform=`perspective(900px) rotateY(${x*18}deg) rotateX(${-y*8}deg) translateX(${x*14}px)`});
+scene.addEventListener('mouseleave',()=>bh.style.transform='');
+
+/* Sélection */
+function tabs(){document.getElementById('tabs').innerHTML=Object.entries(COUL).map(([k,v])=>`<button class="${k===tab?'on':''}" onclick="setTab('${k}')">${v}</button>`).join('')}
+function setTab(t){tab=t;tabs();produits()}
+function produits(){
+  const l=VINS.filter(v=>tab==='tous'||v.c===tab);
+  document.getElementById('produits').innerHTML=l.map((v,i)=>`<article class="prod" style="animation-delay:${i*.06}s" onclick="ouvrirFiche(VB['${v.id}'])">
+    <div class="vitrine">${v.tag?`<span class="ribbon">${v.tag}</span>`:''}
+    <button class="coeur ${favs.has(v.id)?'on':''}" onclick="event.stopPropagation();fav('${v.id}',this)" aria-label="Favori"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    <img src="${v.src}" alt="${v.nom}" loading="lazy" class="${v.w?'multiply':''}"></div>
+    <button class="plus" onclick="event.stopPropagation();ajouter('${v.id}',1,this)" aria-label="Ajouter">+</button>
+    <div class="infos"><p class="reg">${v.reg.split(' · ').pop()}</p><h3>${v.nom}</h3><p class="p">${pxTxt(v)}</p></div></article>`).join('');
+}
+function fav(id,el){favs.has(id)?favs.delete(id):favs.add(id);el.classList.toggle('on');const n=document.getElementById('nb-fav');n.textContent=favs.size;n.classList.toggle('on',favs.size>0);if(favs.has(id))toast('❤️ Ajouté à vos favoris')}
+
+/* Carrousel des domaines (bouteilles détourées sur fond noir) */
+let ci=0;const CAR=VINS.filter(v=>!v.w);
+function carrousel(){
+  const c=document.getElementById('carrousel');
+  if(!c.querySelector('.item'))CAR.forEach((v,i)=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<img src="${v.src}" alt="${v.nom}">`;d.onclick=()=>{const off=rel(i);off===0?ouvrirFiche(v):car(off)};c.appendChild(d)});
+  c.querySelectorAll('.item').forEach((d,i)=>{const o=rel(i),a=Math.abs(o);
+    d.style.transform=`translateX(calc(-50% + ${o*(innerWidth<640?115:190)}px)) translateY(${a*a*14}px) scale(${a===0?1:a===1?.7:.5}) rotate(${o*6}deg)`;
+    d.style.opacity=a>2?0:a===0?1:a===1?.75:.4;d.style.zIndex=10-a;d.style.filter=a?'blur('+(a*.7)+'px) brightness(.8)':'none';d.style.pointerEvents=a>2?'none':'auto'});
+  const v=CAR[ci];document.getElementById('car-nom').textContent=v.nom;document.getElementById('car-px').textContent=v.reg+' · '+pxTxt(v);
+  document.getElementById('mini-noms').innerHTML=CAR.map((x,i)=>`<button class="${i===ci?'on':''}" onclick="car(${rel(i)})">${x.nom.replace('Champagne ','').split(' ').slice(0,2).join(' ')}</button>`).join('');
+}
+function rel(i){let o=i-ci;const n=CAR.length;if(o>n/2)o-=n;if(o<-n/2)o+=n;return o}
+function car(d){ci=(ci+d+CAR.length)%CAR.length;carrousel()}
+(()=>{let x0=null;const c=document.getElementById('carrousel');c.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});c.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)car(dx<0?1:-1);x0=null})})();
+
+/* Fiche produit */
+let taille=1,qf=1,ficheV=null;
+const TAILLES=[['37,5 cl',.55],['75 cl',1],['Magnum 1,5 L',2.15]];
+const pxT=(v,t)=>Math.round(v.px*TAILLES[t][1]/100)*100;
+function ouvrirFiche(v){ficheV=v;taille=1;qf=1;renderFiche();document.getElementById('fiche').classList.add('on');document.getElementById('voile').classList.add('on')}
+function renderFiche(){const v=ficheV,p=v.px?pxT(v,taille):0;
+  const svg=h=>`<svg viewBox="0 0 14 30"><path d="M5 0h4v8c2 1 3 3 3 5v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V13c0-2 1-4 3-5z" transform="translate(${7-7*h} ${30-30*h}) scale(${h})" fill="#231b19"/></svg>`;
+  document.getElementById('fiche-boite').innerHTML=`<button class="fermer" onclick="toutFermer()" aria-label="Fermer">×</button>
+  <div class="visuel"><img src="${v.src}" alt="${v.nom}" class="${v.w?'multiply':''}"></div>
+  <div class="txt"><p class="eyebrow">${COUL1[v.c]} · ${v.reg}</p><h2>${v.nom}</h2>
+   ${v.px?`<p class="lab">Format</p><div class="tailles">${TAILLES.map((t,i)=>`<button class="${i===taille?'on':''}" onclick="taille=${i};renderFiche()">${svg([.7,.85,1][i])}${t[0]}</button>`).join('')}</div>`:''}
+   <div class="kv" style="margin-top:16px"><div><small>Alcool</small>${v.alc}</div><div><small>Cépage</small>${v.cep}</div><div><small>Région</small>${v.reg}</div><div><small>Accords</small>${v.acc}</div></div>
+   <p class="desc">${v.desc}</p>
+   <div class="achat"><div class="px">${p?F(p):'Sur demande'}<small>${p?'prix indicatif · démo':'contactez le caviste'}</small></div>
+   ${p?`<div class="qte"><button onclick="qf=Math.max(1,qf-1);renderFiche()">−</button>${qf}<button onclick="qf++;renderFiche()">+</button></div>`:''}</div>
+   ${p?`<button class="btn btn-noir" style="width:100%;margin-top:18px" onclick="ajouter('${v.id}',qf,document.querySelector('.fiche .visuel img'),${taille});toutFermer()">Ajouter au panier · ${F(p*qf)}</button>`:`<a class="btn btn-noir" style="width:100%;margin-top:18px" target="_blank" rel="noopener" href="https://wa.me/2250759534498?text=${encodeURIComponent('Bonjour, je suis intéressé(e) par '+v.nom+'. Est-il disponible ?')}">Demander au caviste</a>`}
+  </div>`}
+
+/* Panier */
+const cle=(id,t)=>t!==undefined&&t!==1?id+'@'+t:id;
+function ajouter(id,n=1,el,t){const v=item(id);if(!v.plat&&!v.px){ouvrirFiche(v);return}
+  const k=cle(id,t);cart[k]=(cart[k]||0)+n;majPanier();voler(el,v);toast('✓ '+v.nom+' ajouté au panier');if(v.plat)rafPlat(id)}
+function retirer(k){cart[k]--;if(!cart[k])delete cart[k];majPanier();if(document.getElementById('volet').classList.contains('on'))voletC();const id=k.split('@')[0];if(PB[id])rafPlat(id)}
+function plusUn(k){cart[k]++;majPanier();voletC();if(PB[k])rafPlat(k)}
+function prixLigne(k){const [id,t]=k.split('@');const v=item(id);return v.plat?v.px:pxT(v,t===undefined?1:+t)}
+const total=()=>Object.entries(cart).reduce((a,[k,n])=>a+prixLigne(k)*n,0);
+function majPanier(){const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  const p=document.getElementById('nb-panier');p.textContent=n;p.classList.toggle('on',n>0);
+  const p2=document.getElementById('nb-panier2');p2.textContent=n;p2.style.display=n?'grid':'none'}
+function voler(el,v){if(!el)return;const r=el.getBoundingClientRect();const cib=(innerWidth<=640?document.querySelector('.tabbar .centre'):document.querySelector('.panier-ico')).getBoundingClientRect();
+  const f=document.createElement('div');f.className='vol';f.innerHTML=`<img src="${v.plat?(v.img||''):v.src}" style="${v.plat?'border-radius:12px;object-fit:cover':''}">`;f.style.left=r.left+r.width/2-23+'px';f.style.top=r.top+r.height/2-35+'px';document.body.appendChild(f);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.left=cib.left+cib.width/2-23+'px';f.style.top=cib.top+cib.height/2-35+'px';f.style.transform='scale(.3) rotate(-20deg)';f.style.opacity='.4'}));setTimeout(()=>f.remove(),900)}
+let mode='Sur place';
+function volet(o){document.getElementById('volet').classList.toggle('on',o);document.getElementById('voile').classList.toggle('on',o);if(o)voletC()}
+function voletC(){const e=Object.entries(cart);
+  document.getElementById('v-l').innerHTML=e.length?e.map(([k,n])=>{const [id,t]=k.split('@');const v=item(id);
+   return `<div class="li"><div class="mi">${v.plat?(v.img?`<img class="ph" src="${v.img}" alt="">`:'🍽'):`<img src="${v.src}" alt="" class="${v.w?'multiply':''}">`}</div><div class="tx"><b>${v.nom}</b><small>${v.plat?'La carte':TAILLES[t===undefined?1:+t][0]} · ${F(prixLigne(k))}</small></div><div class="qte"><button onclick="retirer('${k}')">−</button>${n}<button onclick="plusUn('${k}')">+</button></div></div>`}).join(''):'<p class="vide">Votre panier est vide.<br><br><a class="btn btn-noir" href="#selection" onclick="volet(false)">Découvrir la cave</a></p>';
+  document.getElementById('v-b').innerHTML=e.length?`<div class="modes">${['Sur place','À emporter','Livraison'].map(m=>`<button class="${m===mode?'on':''}" onclick="mode='${m}';voletC()">${m}</button>`).join('')}</div><div class="total"><span>Total</span><span>${F(total())}</span></div><button class="btn btn-vin" style="width:100%" onclick="commander()">${mode==='Sur place'?'Envoyer en cuisine · Table 7':'Commander sur WhatsApp'}</button>`:''}
+function commander(){
+  if(mode==='Sur place'){Object.keys(cart).forEach(k=>delete cart[k]);majPanier();plats();volet(false);toast('✅ Commande envoyée en cuisine · Table 7');return}
+  const t=Object.entries(cart).map(([k,n])=>{const [id,tt]=k.split('@');const v=item(id);return `${n} × ${v.nom}${v.plat?'':' ('+TAILLES[tt===undefined?1:+tt][0]+')'}`}).join('\n');
+  window.open('https://wa.me/2250759534498?text='+encodeURIComponent(`Bonjour, je souhaite commander (${mode}) :\n${t}\nTotal : ${F(total())}`),'_blank')}
+function toutFermer(){volet(false);document.getElementById('fiche').classList.remove('on');document.getElementById('voile').classList.remove('on')}
+
+/* Carte du restaurant */
+function cats(){document.getElementById('cats').innerHTML=CATS.map(([k,v])=>`<button class="${k===cat?'on':''}" onclick="setCat('${k}')">${v}</button>`).join('')}
+function setCat(c){cat=c;cats();plats()}
+function plats(){const l=cat==='signature'?P.filter(p=>p.sig):P.filter(p=>p.cat===cat);document.getElementById('plats').innerHTML=l.map((p,i)=>platH(p,i)).join('')}
+function platH(p,i=0){const n=cart[p.id]||0;
+  return `<div class="plat" id="pl-${p.id}" style="animation-delay:${i*.04}s"><div class="ph">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:'🍽'}</div><div class="t"><h4>${p.nom}${p.badge?`<span class="badge">${p.badge}</span>`:''}</h4><p>${p.desc||'&nbsp;'}</p><span class="px">${F(p.px)}${p.gd?` <small>· grande ${F(p.gd)}</small>`:''}</span></div>${n?`<div class="qte"><button onclick="retirer('${p.id}')">−</button>${n}<button onclick="ajouter('${p.id}',1,this)">+</button></div>`:`<button class="ajout" onclick="ajouter('${p.id}',1,this)" aria-label="Ajouter">+</button>`}</div>`}
+function rafPlat(id){const el=document.getElementById('pl-'+id);if(el){el.outerHTML=platH(PB[id]);document.getElementById('pl-'+id).style.animation='none'}}
+
+/* Accords mets et vins */
+const ACC=[['Raclette','alsace','Un blanc d\'Alsace riche','Le Pinot gris et sa pointe fumée tiennent tête au fromage fondu.',['Alsace','Rond','Fruits jaunes']],
+ ['Fondue','chablis','Un blanc sec et minéral','La vivacité du Chablis équilibre la richesse de la fondue.',['Bourgogne','Vif','Minéral']],
+ ['Charcuterie','julienas','Un rouge léger, servi frais','Un cru du Beaujolais : du fruit, peu de tanins, parfait avec saucissons et jambons.',['Beaujolais','Gouleyant','Servi frais']],
+ ['Pata Negra','crianza','Un rouge espagnol boisé','Le jambon ibérique adore les rouges de Ribera del Duero.',['Espagne','Épicé','Généreux']],
+ ['Fromages affinés','annereaux','Un Bordeaux rond','Les pâtes dures et affinées aiment les rouges veloutés du Libournais.',['Bordeaux','Velouté','Tanins fondus']],
+ ['Saumon fumé','devaux','Une coupe de Champagne','Les bulles nettoient le palais et subliment le fumé.',['Champagne','Festif','Fines bulles']],
+ ['Grillades','pinotage','Un Pinotage d\'Afrique du Sud','Ses notes fumées répondent parfaitement aux viandes grillées.',['Afrique du Sud','Fumé','Souple']],
+ ['Apéro en terrasse','rose','Un rosé bien frais','Léger et fruité, parfait sous la vigne en fin de journée.',['Rosé','Frais','Fruité']]];
+let ai=0;
+function accords(){document.getElementById('choix').innerHTML=ACC.map((a,i)=>`<button class="${i===ai?'on':''}" onclick="ai=${i};accords()">${a[0]}</button>`).join('');
+  const a=ACC[ai],v=VB[a[1]];
+  document.getElementById('reco').innerHTML=`<div class="img"><img src="${v.src}" alt="${v.nom}" class="${v.w?'multiply':''}"></div><div class="anim"><p class="type">Notre conseil : ${a[0]}</p><h3>${a[2]}</h3><p>${a[3]}</p><div class="tags">${a[4].map(t=>`<span>${t}</span>`).join('')}</div><button class="btn btn-noir" onclick="ouvrirFiche(VB['${v.id}'])">${v.nom} · ${pxTxt(v)}</button></div>`}
+
+/* Avis : thèmes qui reviennent dans les avis (pas de citations) */
+const AV=[['Choix de vins exceptionnel','Une cave immense et variée, avec des vins qu\'on ne trouve pas ailleurs à Abidjan.'],['Fromages de grande qualité','Plateaux, raclette, tartiflette : les amateurs de fromage sont comblés.'],['Des conseils avisés','L\'équipe connaît ses vins et propose le bon accord.'],['Un cadre calme et charmant','Une cour sous la vigne, loin du bruit : idéal pour un dîner à deux.'],['Raclette et fondue','Les grands classiques savoyards, comme à la montagne.'],['Charcuterie d\'exception','Jambons ibériques, saucissons, terrines : tout est bon.']];
+function avis(){const h=AV.map(a=>`<div class="ca"><div class="et">★★★★★</div><h4>${a[0]}</h4><p>${a[1]}</p><small>Ce qui revient dans les avis clients</small></div>`).join('');document.getElementById('cartes-avis').innerHTML=h+h}
+
+/* Galerie */
+const GAL=[[M+'16-de-a1-f1-facade-route-des-vins.jpg','La cour, le soir'],[M+'12-e2-77-a5-planche-bar.jpg','La planche du bar'],[M+'11-4b-ed-9a-le-comptoir.jpg','Le comptoir'],[L+'raclette.jpg','La raclette'],[M+'2c-70-d8-6f-caption.jpg','La cave'],[M+'16-65-d3-07-photo2jpg.jpg','Un verre en terrasse'],[M+'28-5c-0e-76-manigodine-au-four-delicieux.jpg','La manigodine'],[M+'11-4b-ed-90-la-banque-a-fromages.jpg','La fromagerie'],[L+'fondue.jpg','La fondue'],[M+'29-e6-67-ac-caption.jpg','Assiette ibérique'],[M+'11-4b-ed-8d-les-objets-du-vin.jpg','Les objets du vin'],[M+'28-09-1c-3b-le-plateau-route-des.jpg','Le plateau Route des Vins'],[M+'17-9d-f0-ff-photo1jpg.jpg','Fromages affinés'],[M+'12-e2-77-cb-salle.jpg','La salle']];
+let lbi=0;
+function galerie(){document.getElementById('grille').innerHTML=GAL.map((g,i)=>`<figure class="rv" onclick="lb(true,${i})"><img src="${g[0]}" alt="${g[1]}" loading="lazy"></figure>`).join('')}
+function lb(o,i){document.getElementById('lb').classList.toggle('on',o);if(o){lbi=i;lbShow()}}
+function lbNav(d){lbi=(lbi+d+GAL.length)%GAL.length;lbShow()}
+function lbShow(){document.getElementById('lb-img').src=GAL[lbi][0];document.getElementById('lb-leg').textContent=GAL[lbi][1]+' · '+(lbi+1)+' / '+GAL.length}
+
+/* Recherche */
+function rech(o){document.getElementById('rech').classList.toggle('on',o);if(o){setTimeout(()=>document.getElementById('q').focus(),200);chercher()}}
+function chercher(){const n=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const q=n(document.getElementById('q').value.trim());
+  const vs=VINS.filter(v=>!q||n(v.nom+' '+v.reg+' '+v.cep).includes(q)).slice(0,q?20:6),ps=q?P.filter(p=>n(p.nom+' '+p.desc).includes(q)).slice(0,10):[];
+  document.getElementById('res').innerHTML=(vs.map(v=>`<a href="#" onclick="rech(false);ouvrirFiche(VB['${v.id}']);return false"><img src="${v.src}" alt="" class="${v.w?'multiply':''}"><span><b>${v.nom}</b><small>${v.reg} · ${pxTxt(v)}</small></span></a>`).join('')+ps.map(p=>`<a href="#carte" onclick="rech(false);setCat('${p.cat}')">${p.img?`<img class="ph" src="${p.img}" alt="">`:'<span style="width:38px;text-align:center">🍽</span>'}<span><b>${p.nom}</b><small>La carte · ${F(p.px)}</small></span></a>`).join(''))||'<p style="color:var(--gris);padding:20px">Aucun résultat.</p>'}
+document.getElementById('q').addEventListener('input',chercher);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){rech(false);toutFermer();lb(false)}if(document.getElementById('lb').classList.contains('on')){if(e.key==='ArrowRight')lbNav(1);if(e.key==='ArrowLeft')lbNav(-1)}});
+
+/* Horaires, statut, compte à rebours (heure d'Abidjan = UTC) */
+const H=[['Dimanche',null],['Lundi',[17,23]],['Mardi',[10,23]],['Mercredi',[10,23]],['Jeudi',[10,23]],['Vendredi',[10,23]],['Samedi',[10,23]]];
+const abj=()=>{const n=new Date();return new Date(n.getTime()+n.getTimezoneOffset()*60000)};
+function horaires(){const a=abj(),j=a.getDay(),h=a.getHours()+a.getMinutes()/60,o=H[j][1];
+  document.getElementById('horaires').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===j?'auj':''}"><td>${H[d][0]}${d===j?' · aujourd\'hui':''}</td><td>${H[d][1]?H[d][1][0]+'h – '+H[d][1][1]+'h':'Fermé'}</td></tr>`).join('');
+  document.getElementById('statut-top').textContent=o&&h>=o[0]&&h<o[1]?`● Ouvert jusqu'à ${o[1]}h`:'● Fermé pour le moment'}
+function compte(){const a=abj();const c=new Date(a);c.setDate(a.getDate()+((5-a.getDay()+7)%7));c.setHours(19,0,0,0);if(c<=a)c.setDate(c.getDate()+7);
+  let s=Math.floor((c-a)/1000);const z=n=>String(n).padStart(2,'0');document.getElementById('cj').textContent=Math.floor(s/86400);s%=86400;document.getElementById('ch').textContent=z(Math.floor(s/3600));s%=3600;document.getElementById('cm').textContent=z(Math.floor(s/60));document.getElementById('cs').textContent=z(s%60)}
+
+/* Réservation */
+let e=1,np=2,heure='20:00',zone='Terrasse',occ='Dîner';
+const HEURES=['12:00','13:00','18:00','19:00','20:00','21:00','22:00'],OCC=['Dîner','Anniversaire','En amoureux','Afterwork','Affaires','Soirée raclette','Dégustation','Privatisation'];
+function pers(d){np=Math.max(1,Math.min(40,np+d));document.getElementById('r-pers').textContent=np;if(np>10&&zone!=='Salle privée'){setZone('Salle privée');toast('🥂 Au-delà de 10 personnes, nous vous proposons la salle privée')}}
+function pastilles(){document.getElementById('r-heures').innerHTML=HEURES.map(h=>`<button type="button" class="${h===heure?'on':''}" onclick="heure='${h}';pastilles()">${h}</button>`).join('');document.getElementById('r-occ').innerHTML=OCC.map(o=>`<button type="button" class="${o===occ?'on':''}" onclick="occ='${o}';pastilles()">${o}</button>`).join('')}
+function setZone(z){zone=z;document.querySelectorAll('#r-zones button').forEach(b=>b.classList.toggle('on',b.dataset.z===z))}
+document.querySelectorAll('#r-zones button').forEach(b=>b.onclick=()=>setZone(b.dataset.z));
+function etape(d){
+  if(d>0&&e===1&&!document.getElementById('r-date').value){toast('📅 Choisissez une date');return}
+  if(d>0&&e===2&&(!document.getElementById('r-nom').value.trim()||!document.getElementById('r-tel').value.trim())){toast('✍️ Indiquez votre nom et votre téléphone');return}
+  e=Math.max(1,Math.min(3,e+d));
+  document.querySelectorAll('.etape').forEach(x=>x.classList.toggle('on',+x.dataset.e===e));
+  document.querySelectorAll('.etapes i').forEach((x,i)=>x.classList.toggle('on',i<e));
+  document.getElementById('r-prec').style.visibility=e===1?'hidden':'visible';
+  document.getElementById('r-suiv').textContent=e===2?'Confirmer':'Continuer →';
+  document.getElementById('r-pied').style.display=e===3?'none':'flex';
+  if(e===3){const dt=new Date(document.getElementById('r-date').value+'T00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});const nom=document.getElementById('r-nom').value.trim(),msg=document.getElementById('r-msg').value.trim();
+    const wa=`Bonjour, je souhaite réserver une table :\n• ${dt} à ${heure}\n• ${np} personne(s)\n• ${zone}\n• Occasion : ${occ}\n• Nom : ${nom}${msg?'\n• '+msg:''}`;
+    document.getElementById('r-confirm').innerHTML=`<div class="ok">✓</div><h3 style="font-family:var(--serif);font-size:30px;color:var(--vin)">Merci ${nom.replace(/[<>&"]/g,'')} !</h3><p style="color:var(--gris)">Votre demande est prête. Envoyez-la sur WhatsApp, nous confirmons très vite.</p><div class="recap"><div><span>Date</span><b>${dt}</b></div><div><span>Heure</span><b>${heure}</b></div><div><span>Personnes</span><b>${np}</b></div><div><span>Espace</span><b>${zone}</b></div><div><span>Occasion</span><b>${occ}</b></div></div><a class="btn btn-vin" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/2250759534498?text=${encodeURIComponent(wa)}">Envoyer sur WhatsApp</a><button type="button" class="btn" style="color:var(--gris);margin-top:8px" onclick="e=2;etape(-1)">Nouvelle réservation</button>`}}
+document.querySelectorAll('[data-occ]').forEach(a=>a.addEventListener('click',()=>{occ=a.dataset.occ;if(occ==='Privatisation')setZone('Salle privée');pastilles()}));
+
+/* Interface */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+const nav=document.getElementById('nav'),prog=document.getElementById('prog');
+const secs=['selection','domaines','carte','accords','maison','reserver','acces'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('ombre',y>40);prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id});document.querySelectorAll('.liens a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+cur));
+  if(y<innerHeight){scene.style.transform=`translateY(${y*.12}px)`;document.getElementById('mot-fond').style.transform=`translate(calc(-50% - ${y*.3}px),-50%)`}},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+const ioN=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target,fin=+el.dataset.n,dec=+el.dataset.dec||0,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1600),v=fin*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(dec).replace('.',','):Math.round(v)+(p===1&&fin>=100?'+':'');if(p<1)requestAnimationFrame(f)})(t0);ioN.unobserve(el)}),{threshold:.5});
+document.getElementById('marquee').innerHTML=Array(2).fill(['Bordeaux','Bourgogne','Champagne','Chablis','Beaujolais','Alsace','Raclette','Fromages affinés','Pata Negra']).flat().map(t=>`<span>${t}</span>`).join('');
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(carrousel,120)});
+
+const auj=abj().toISOString().slice(0,10);const rd=document.getElementById('r-date');rd.min=auj;rd.value=auj;
+tabs();produits();carrousel();cats();plats();accords();avis();galerie();horaires();pastilles();etape(0);hero(0);compte();setInterval(compte,1000);setInterval(horaires,60000);majPanier();
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));document.querySelectorAll('[data-n]').forEach(el=>ioN.observe(el));
+addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('fin'),300));setTimeout(()=>document.getElementById('loader').classList.add('fin'),3000);
+</script>
+</body>
+</html>
